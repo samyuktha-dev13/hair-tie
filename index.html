@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samyuktha | ECE & Web Developer</title>
+
+    <!-- Google Fonts: Poppins for body and Playfair Display for Name -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #38bdf8;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --accent: #7dd3fc;
+            --tag-brown: #a67c52; /* Craft paper color inspiration */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.05), transparent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero .name-span {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--primary);
+            background: linear-gradient(to right, var(--primary), #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 0 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin: 20px 0 40px;
+            max-width: 700px;
+            color: var(--text-dim);
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            background: var(--primary);
+            color: var(--bg);
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -10px var(--primary);
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 120px 10% 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* ABOUT */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .stat-card h4 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* SKILLS - CRAFT TAG DESIGN */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .skill-item {
+            position: relative;
+            background: var(--card-bg);
+            width: 160px;
+            height: 220px;
+            /* Recreating the tag shape from reference image */
+            clip-path: polygon(50% 0%, 100% 25%, 100% 100%, 0 100%, 0 25%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: 0.4s ease;
+            border: none;
+            padding-top: 40px; /* Space for the hole and point */
+            cursor: default;
+        }
+
+        /* The "Hole" in the tag */
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--bg);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        .skill-item i {
+            color: var(--primary);
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .skill-item span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        /* Hover Effect for Tag */
+        .skill-item:hover {
+            transform: translateY(-10px) rotate(2deg);
+            background: #2d3e5a;
+        }
+
+        .skill-item:hover i {
+            transform: scale(1.2);
+            color: var(--accent);
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.5);
+        }
+
+        .project-img {
+            height: 200px;
+            background: linear-gradient(45deg, #1e293b, #334155);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .project-info p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* CONTACT */
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--text-dim);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-dim);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            nav ul { display: none; } 
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 5% 40px; }
+            .hero h1 { font-size: 3rem; }
+            .skills-grid { gap: 15px; }
+            .skill-item { width: 140px; height: 190px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">Samyuktha.</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <h1>Hi, I'm <span class="name-span">Samyuktha</span></h1>
+        <p>An Electronics & Communication Engineer by degree, and a creative developer by heart. I bridge the gap between hardware and software.</p>
+        <div class="btn-group">
+            <a href="#projects" class="btn">View My Work <i data-lucide="arrow-right"></i></a>
+            <a href="#contact" class="btn btn-outline">Let's Talk</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="section-title">
+            <h2>About Me</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I am a final-year ECE student with a deep fascination for how things work—from the microscopic logic of a circuit to the expansive architecture of a web application.</p>
+                <p>My journey started with C programming and Arduino, which eventually led me to explore the world of Full Stack Development. I love creating tools that are both functional and aesthetically pleasing.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">
+                    <h4>3.8</h4>
+                    <p>GPA</p>
+                </div>
+                <div class="stat-card">
+                    <h4>10+</h4>
+                    <p>Projects</p>
+                </div>
+                <div class="stat-card">
+                    <h4>500+</h4>
+                    <p>LeetCode</p>
+                </div>
+                <div class="stat-card">
+                    <h4>2+</h4>
+                    <p>Certifications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION - UPDATED TAG DESIGN -->
+    <section id="skills">
+        <div class="section-title">
+            <h2>My Toolbox</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <i data-lucide="code-2" size="40"></i>
+                <span>C Programming</span>
+            </div>
+            <div class="skill-item">
+                <i data-lucide="layout" size="40"></i>
+                <span>Web Design</span>
+            </div>
+            <div class="skill-item">
+                <i data-lucide="cpu" size="40"></i>
+                <span>Arduino/IoT</span>
+            </div>
+            <div class="skill-item">
+                <i data-lucide="layers" size="40"></i>
+                <span>React JS</span>
+            </div>
+            <div class="skill-item">
+                <i data-lucide="database" size="40"></i>
+                <span>SQL</span>
+            </div>
+            <div class="skill-item">
+                <i data-lucide="zap" size="40"></i>
+                <span>Circuit Design</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <div class="section-title">
+            <h2>Featured Work</h2>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img">
+                    <i data-lucide="droplets" size="64"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Smart Irrigation</h3>
+                    <p>An automated agricultural system using soil moisture sensors and ESP32 to optimize water usage via a mobile dashboard.</p>
+                    <div class="tags">
+                        <span class="tag">IoT</span>
+                        <span class="tag">Embedded C</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">
+                    <i data-lucide="monitor" size="64"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Portfolio v2.0</h3>
+                    <p>A fully responsive portfolio website focusing on performance and user experience with modern CSS techniques.</p>
+                    <div class="tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img">
+                    <i data-lucide="calculator" size="64"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Logic Calculator</h3>
+                    <p>An advanced calculator capable of performing bitwise operations and base conversions for ECE students.</p>
+                    <div class="tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Algorithms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Get In Touch</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Let's collaborate on your next project.</h3>
+                <div class="contact-method">
+                    <i data-lucide="mail"></i>
+                    <span>hello@samyuktha.com</span>
+                </div>
+                <div class="contact-method">
+                    <i data-lucide="map-pin"></i>
+                    <span>Coimbatore, India</span>
+                </div>
+                <div class="contact-method">
+                    <i data-lucide="linkedin"></i>
+                    <span>linkedin.com/in/samyuktha</span>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <textarea rows="5" placeholder="Tell me about your project..." required></textarea>
+                    <button type="submit" class="btn">Send Message <i data-lucide="send"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Samyuktha | Crafted with <i data-lucide="heart" style="display:inline-block; width: 14px; color: #ef4444;"></i> for the web.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Sending...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = 'Message Sent! <i data-lucide="check"></i>';
+                btn.style.background = '#22c55e';
+                lucide.createIcons();
+                e.target.reset();
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '#38bdf8';
+                    btn.style.opacity = '1';
+                    btn.disabled = false;
+                    lucide.createIcons();
+                }, 3000);
+            }, 1500);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = "0";
+            section.style.transform = "translateY(20px)";
+            section.style.transition = "all 0.8s ease-out";
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
